@@ -16,14 +16,15 @@
 <body>
   <h1>Pair Transit</h1>
   <p>For Light Phone <strong>Transit</strong>. Text-only directions on the phone; mint the Google Maps Platform key here on your computer.</p>
-  <p>In <a href="https://console.cloud.google.com/google/maps-apis">Google Cloud Console</a>, enable <strong>Directions API</strong> and <strong>Places API</strong>, create an API key, then paste it below.</p>
+  <p>In <a href="https://console.cloud.google.com/google/maps-apis">Google Cloud Console</a>, enable <strong>Directions API</strong> and <strong>Places API</strong>, create an API key, restrict it (APIs + Android app when possible), then paste it below.</p>
+  <p>The QR encodes your key in plaintext. Keep this tab private; do not photograph or share the QR. On the phone, only scan a QR you just generated here — never a stranger’s code.</p>
   <label>Google Maps API key
     <textarea id="api_key" autocomplete="off" spellcheck="false" placeholder="AIza…"></textarea>
   </label>
   <button type="button" id="show">Show QR</button>
   <p id="status"></p>
   <div id="qr"></div>
-  <p id="scan-hint" hidden>On your Light Phone, open Transit and tap SCAN.</p>
+  <p id="scan-hint" hidden>On your Light Phone, open Transit and tap SCAN. Close this tab when done.</p>
   <script src="qrcode.js"></script>
   <script src="pair.js"></script>
 </body>
