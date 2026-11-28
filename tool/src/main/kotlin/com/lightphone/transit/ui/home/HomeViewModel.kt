@@ -35,17 +35,29 @@ class HomeViewModel(
 
     init {
         viewModelScope.launch {
-            app.auth.pairing.collectLatest { pairing ->
+            app.auth.pairing.collectLatest {
                 app.syncModeFromPairing()
-                _state.value = _state.value.copy(mode = app.mode.value)
+                applyMode(app.mode.value)
             }
         }
         viewModelScope.launch {
-            app.mode.collectLatest { mode ->
-                _state.value = _state.value.copy(mode = mode)
-            }
+            app.mode.collectLatest { mode -> applyMode(mode) }
         }
     }
+
+    private fun applyMode(mode: SessionMode) {
+        val current = _state.value
+        val demoTrip = isDemoPlace(current.from) || isDemoPlace(current.to)
+        val clearTrip = mode != SessionMode.DEMO && demoTrip
+        _state.value = current.copy(
+            mode = mode,
+            from = if (clearTrip) null else current.from,
+            to = if (clearTrip) null else current.to,
+        )
+    }
+
+    private fun isDemoPlace(place: SelectedPlace?): Boolean =
+        place?.placeId?.value?.startsWith("demo_") == true
 
     override fun onScreenShow(screen: SimpleLightScreen<Unit>) {
         viewModelScope.launch {

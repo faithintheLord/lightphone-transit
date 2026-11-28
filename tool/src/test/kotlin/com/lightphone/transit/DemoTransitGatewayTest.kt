@@ -1,9 +1,11 @@
 package com.lightphone.transit
 
 import com.lightphone.transit.data.DemoTransitGateway
+import com.lightphone.transit.model.TransitError
 import com.lightphone.transit.model.TransitStep
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 
@@ -40,5 +42,15 @@ class DemoTransitGatewayTest {
         )
         assertEquals(1, routes.size)
         assertEquals(1, routes.first().transfers)
+    }
+
+    @Test
+    fun unknownDemoPairThrowsNoResults() = runTest {
+        assertFailsWith<TransitError.NoResults> {
+            gateway.directions(
+                DemoTransitGateway.KINGS_CROSS,
+                DemoTransitGateway.BROOKLYN_BRIDGE,
+            )
+        }
     }
 }

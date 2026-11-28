@@ -23,8 +23,7 @@ class DemoTransitGateway : TransitGateway {
     }
 
     override suspend fun directions(origin: PlaceId, destination: PlaceId): List<TransitRoute> {
-        val key = origin to destination
-        return ROUTES[key] ?: ROUTES.values.first()
+        return ROUTES[origin to destination] ?: throw TransitError.NoResults
     }
 
     companion object {

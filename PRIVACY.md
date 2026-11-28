@@ -6,4 +6,6 @@ When paired, the tool sends origin/destination queries and place IDs to Google M
 
 Demo mode does not call Google and does not require a key.
 
-Revoke keys in Google Cloud Console, then disconnect in the Account screen.
+Scan only a QR from **your own** pairing page (`/pair` on this repo’s GitHub Pages). The QR encodes your API key in plaintext by design — anyone who photographs it can reuse the key until you revoke it. Do not scan QR codes from strangers; an attacker’s key would let them observe your Places/Directions queries in their Google Cloud project.
+
+In Google Cloud, restrict the key to Directions API + Places API, and prefer Android application restrictions for package `io.github.faithinthelord.transit` when you have a release signing cert. Revoke keys in Google Cloud Console, then disconnect in the Account screen.

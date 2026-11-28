@@ -80,10 +80,16 @@ class PairQrScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Unit
                         modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp()),
                     )
                     LightText(
-                        "Enable Directions API and Places API. Restrict the key in Google Cloud.",
+                        "Only save a key from YOUR pairing page. A stranger’s QR can log your place searches under their Google Cloud project.",
                         LightTextVariant.Detail,
                         lighten = true,
-                        modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp(), vertical = 1f.gridUnitsAsDp()),
+                        modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp(), vertical = 0.5f.gridUnitsAsDp()),
+                    )
+                    LightText(
+                        "Enable Directions API and Places API. Restrict the key in Google Cloud (APIs + Android app).",
+                        LightTextVariant.Detail,
+                        lighten = true,
+                        modifier = Modifier.padding(horizontal = 1f.gridUnitsAsDp(), vertical = 0.5f.gridUnitsAsDp()),
                     )
                     LightBottomBar(
                         listOf(
@@ -101,17 +107,28 @@ class PairQrScreen(sealedActivity: SealedLightActivity) : SimpleLightScreen<Unit
                                         withContext(Dispatchers.IO) {
                                             app.pairingStore.save(awaiting)
                                             app.onPaired()
-                                            app.gateway.probe()
+                                            try {
+                                                app.gateway.probe()
+                                            } catch (e: TransitError) {
+                                                if (e is TransitError.Unauthorized) {
+                                                    app.pairingStore.clear()
+                                                    app.onDisconnected()
+                                                }
+                                                throw e
+                                            }
                                         }
                                         goBack()
+                                    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+                                        throw e
                                     } catch (e: TransitError) {
-                                        withContext(Dispatchers.IO) {
-                                            app.pairingStore.clear()
-                                            app.onDisconnected()
-                                        }
                                         error = TransitMessages.error(e)
-                                        confirm = null
-                                        pending = null
+                                        if (e is TransitError.Unauthorized) {
+                                            confirm = null
+                                            pending = null
+                                        }
+                                        saving = false
+                                    } catch (e: Exception) {
+                                        error = e.message ?: "Could not save pairing"
                                         saving = false
                                     }
                                 }

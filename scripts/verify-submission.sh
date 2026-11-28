@@ -39,7 +39,7 @@ assert manifest.get(a+'versionName')==tool['versionName']
 assert app.get(a+'debuggable', 'false')=='false'
 metadata={n.get(a+'name'):n.get(a+'value') for n in manifest.iter('meta-data')}
 assert metadata['com.thelightphone.sdk.LIGHT_SERVER_PACKAGE']=='com.lightos'
-assert metadata['com.thelightphone.sdk.SDK_VERSION']=='0.2.0'
+assert metadata['com.thelightphone.sdk.SDK_VERSION']=='0.2.12'
 (out/'artifact.json').write_text(json.dumps({
     'sdkCommit':sys.argv[2], 'sourceCommit':sys.argv[4], 'sourceHasUncommittedChanges':bool(sys.argv[5]),
     'extractedSourceSha256':hashlib.sha256((out/'extracted-source.zip').read_bytes()).hexdigest(),
